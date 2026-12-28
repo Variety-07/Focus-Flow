@@ -10,16 +10,18 @@
   <main id="auth-screen">
     <h1>FocusFlow</h1>
     <p>Track where your study time goes.</p>
-    <button id="google-btn" disabled>Sign in with Google (coming next)</button>
+    <button id="google-btn">Sign in with Google</button>
     <button id="guest-btn" class="outline">Continue as guest</button>
   </main>
 
   <main id="app-screen" hidden>
     <h1>Your study space</h1>
-    <p>Guest mode: data stays on this device.</p>
+    <p id="status"></p>
     <button id="exit-btn" class="outline">Exit guest mode</button>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

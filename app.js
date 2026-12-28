@@ -1,26 +1,58 @@
-// Find the HTML elements by their id so we can control them
+// Connect to your Supabase project
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const authScreen = document.getElementById("auth-screen");
 const appScreen = document.getElementById("app-screen");
+const googleBtn = document.getElementById("google-btn");
 const guestBtn = document.getElementById("guest-btn");
 const exitBtn = document.getElementById("exit-btn");
+const statusText = document.getElementById("status");
 
-// Show the correct screen based on what is saved
+let user = null; // the Google user; null means not signed in
+
 function render() {
   const isGuest = localStorage.getItem("focusflow-mode") === "guest";
-  authScreen.hidden = isGuest;   // hide sign-in if already a guest
-  appScreen.hidden = !isGuest;   // ! means "not"
+  const inApp = isGuest || user !== null; // || means "or"
+  authScreen.hidden = inApp;
+  appScreen.hidden = !inApp;
+
+    if (user) {
+    statusText.textContent = "Signed in as " + user.email;
+    exitBtn.textContent = "Sign out";
+  } else {
+    statusText.textContent = "Guest mode: data stays on this device.";
+    exitBtn.textContent = "Exit guest mode";
+  }
 }
 
-// On click: remember the choice, then redraw
+googleBtn.addEventListener("click", async () => {
+  const { error } = await client.auth.signInWithOAuth({
+    provider: "google",
+    // come back to this same page after signing in
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  if (error) alert(error.message);
+});
+
 guestBtn.addEventListener("click", () => {
   localStorage.setItem("focusflow-mode", "guest");
   render();
 });
 
-// On click: forget the choice, then redraw
-exitBtn.addEventListener("click", () => {
+exitBtn.addEventListener("click", async () => {
+  if (user) {
+    const { error } = await client.auth.signOut();
+    if (error) alert(error.message);
+  }
   localStorage.removeItem("focusflow-mode");
   render();
 });
 
-render(); // run once when the page loads
+// Supabase runs this on page load, sign-in and sign-out
+client.auth.onAuthStateChange((event, session) => {
+  user = session ? session.user : null; // if session exists, take its user
+  if (user) localStorage.removeItem("focusflow-mode"); // no longer a guest
+  render();
+});
+
+render();
