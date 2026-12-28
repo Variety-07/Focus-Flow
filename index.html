@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FocusFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="auth-screen">
+    <h1>FocusFlow</h1>
+    <p>Track where your study time goes.</p>
+    <button id="google-btn" disabled>Sign in with Google (coming next)</button>
+    <button id="guest-btn" class="outline">Continue as guest</button>
+  </main>
+
+  <main id="app-screen" hidden>
+    <h1>Your study space</h1>
+    <p>Guest mode: data stays on this device.</p>
+    <button id="exit-btn" class="outline">Exit guest mode</button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

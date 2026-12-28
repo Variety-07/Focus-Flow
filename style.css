@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }          /* padding counts inside an element's width */
+body {
+  margin: 0;                           /* remove the browser's default gap */
+  font-family: system-ui, sans-serif;  /* the device's own font */
+  background: #fff;
+  color: #000;
+}
+main {
+  max-width: 360px;                    /* narrow on desktop, shrinks on phones */
+  margin: 0 auto;                      /* center horizontally */
+  padding: 20vh 24px;                  /* space above/below and at the sides */
+}
+h1 { font-size: 2.5rem; margin: 0; }   /* big title */
+button {
+  display: block;                      /* one button per line */
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  font: inherit;                       /* use the page font */
+  background: #000;
+  color: #fff;
+  border: 2px solid #000;
+  cursor: pointer;                     /* hand cursor on hover */
+}
+.outline { background: #fff; color: #000; }  /* secondary button */
+button:disabled { opacity: 0.4; cursor: default; }  /* faded when unusable */
+[hidden] { display: none; }            /* make sure hidden things stay hidden */
