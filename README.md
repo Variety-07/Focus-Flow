@@ -53,4 +53,9 @@ Update6: (Deployment)
 - config.js is generated during the build from environment variables, so it is not in the repo.
 - Added privacy.html and published the Google sign-in app.
 - Challenge I faced: Google wanted a home page and privacy policy link before publishing, so I made a privacy page.
-- Known limitation: Google's sign-in screen shows the Supabase domain, because sign-in returns through Supabase. Changing it needs Google brand verification or a custom domain.
+- limitation: Google's sign-in screen shows the Supabase domain, because sign-in returns through Supabase. Changing it needs Google brand verification or a custom domain.
+
+Update7: (Theme)
+-Added an option to switch theme, made a new file theme.js.
+-changed the location of privacy policy.
+-made appropriate changes to css file.
