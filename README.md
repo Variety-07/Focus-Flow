@@ -28,3 +28,11 @@ Update3: (Subjects)
 - Subject names are shown using textContent, so anything typed is treated as plain text and not as HTML.
 - Signed-in users' subjects are only saved locally for now; cloud sync is still to be added.
 - Next: study timer and session history.
+
+Update4: (Timer and History)
+- Added tracker.js with a start, pause and complete timer.
+- A subject is picked before starting, and it is locked until the session is completed.
+- The timer subtracts the start time from the current time instead of counting ticks, so it stays accurate in background tabs.
+- Shows today's total, total per subject and session history, all saved in localStorage.
+- Limitation: refreshing the page discards a running session.
+- Challenge I faced: the timer and dropdown did not work because I had not added tracker.js to index.html.

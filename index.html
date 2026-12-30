@@ -22,12 +22,24 @@
   <button>Add</button>
   </form>
   <ul id="subject-list"></ul>
+  <h2>Study</h2>
+  <select id="subject-select"></select>
+  <p id="time">00:00:00</p>
+  <button id="start-btn">Start</button>
+  <button id="pause-btn" class="outline">Pause</button>
+  <button id="finish-btn" class="outline">Complete</button>
+  <p id="today"></p>
+  <h2>By subject</h2>
+  <ul id="totals"></ul>
+  <h2>History</h2>
+  <ul id="history"></ul>
     <button id="exit-btn" class="outline">Exit guest mode</button>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="subjects.js"></script>
+  <script src="tracker.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

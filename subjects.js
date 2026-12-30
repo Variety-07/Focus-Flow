@@ -34,6 +34,7 @@ function showSubjects() {
     );
     subjectList.append(item);
   });
+  showTracker();
 }
 function editSubject(id) {
   const subjects = loadSubjects();

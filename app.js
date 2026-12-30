@@ -41,6 +41,7 @@ guestBtn.addEventListener("click", () => {
 });
 
 exitBtn.addEventListener("click", async () => {
+  resetTimer();
   if (user) {
     const { error } = await client.auth.signOut();
     if (error) alert(error.message);
