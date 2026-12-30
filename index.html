@@ -17,11 +17,17 @@
   <main id="app-screen" hidden>
     <h1>Your study space</h1>
     <p id="status"></p>
+    <form id="subject-form">
+  <input id="subject-input" placeholder="New subject" maxlength="30" required>
+  <button>Add</button>
+  </form>
+  <ul id="subject-list"></ul>
     <button id="exit-btn" class="outline">Exit guest mode</button>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="subjects.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

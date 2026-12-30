@@ -23,6 +23,7 @@ function render() {
     statusText.textContent = "Guest mode: data stays on this device.";
     exitBtn.textContent = "Exit guest mode";
   }
+  showSubjects();
 }
 
 googleBtn.addEventListener("click", async () => {
