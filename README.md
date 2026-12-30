@@ -46,3 +46,11 @@ Update5: (Cloud Sync)
 - Limitation: the last save wins if two devices change things at once.
 - Limitation: guest data does not move into a Google account.
 - Next: deployment.
+
+Update6: (Deployment)
+- Live at: https://focus-flow07.netlify.app
+- Hosted on Netlify, which redeploys when I push to GitHub.
+- config.js is generated during the build from environment variables, so it is not in the repo.
+- Added privacy.html and published the Google sign-in app.
+- Challenge I faced: Google wanted a home page and privacy policy link before publishing, so I made a privacy page.
+- Known limitation: Google's sign-in screen shows the Supabase domain, because sign-in returns through Supabase. Changing it needs Google brand verification or a custom domain.
