@@ -36,3 +36,13 @@ Update4: (Timer and History)
 - Shows today's total, total per subject and session history, all saved in localStorage.
 - Limitation: refreshing the page discards a running session.
 - Challenge I faced: the timer and dropdown did not work because I had not added tracker.js to index.html.
+
+Update5: (Cloud Sync)
+- Added sync.js, which copies subjects and sessions to Supabase for signed-in users.
+- Data is saved on the device first and then sent to the cloud. Guest data stays on the device.
+- The user_data table has one row per user, with subjects and sessions stored as JSON.
+- Row Level Security is on, so a signed-in user can only access their own row.
+- If an upload fails, the device is marked as unsynced and it tries again on the next save or page load.
+- Limitation: the last save wins if two devices change things at once.
+- Limitation: guest data does not move into a Google account.
+- Next: deployment.

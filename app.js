@@ -55,6 +55,8 @@ client.auth.onAuthStateChange((event, session) => {
   user = session ? session.user : null; // if session exists, take its user
   if (user) localStorage.removeItem("focusflow-mode"); // no longer a guest
   render();
+    // setTimeout lets Supabase finish signing in before we query it
+  if (user) setTimeout(pullData, 0);
 });
 
 render();
