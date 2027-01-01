@@ -7,12 +7,15 @@ async function pushData() {
   if (!user) return; // guests stay local
   const key = unsyncedKey();
   localStorage.setItem(key, "yes");
-  const { error } = await client.from("user_data").upsert({ // insert or update
+  const name = localStorage.getItem(nameKey());
+  const row = {
     user_id: user.id,
     subjects: loadSubjects(),
     sessions: loadSessions(),
     daily_goal: Number(localStorage.getItem(goalKey())) || 60
-  });
+  };
+  if (name) row.display_name = name; // don't overwrite a saved name with nothing
+  const { error } = await client.from("user_data").upsert(row); // insert or update
   if (error) console.log(error.message);
   else localStorage.removeItem(key);
 }
@@ -26,5 +29,6 @@ async function pullData() {
   localStorage.setItem(storageKey(), JSON.stringify(data.subjects));
   localStorage.setItem(sessionsKey(), JSON.stringify(data.sessions));
   localStorage.setItem(goalKey(), data.daily_goal);
+  if (data.display_name) localStorage.setItem(nameKey(), data.display_name);
   showSubjects();
 }

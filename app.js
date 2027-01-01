@@ -10,21 +10,35 @@ const statusText = document.getElementById("status");
 
 let user = null; // the Google user; null means not signed in
 
-function render() {
-  const isGuest = localStorage.getItem("focusflow-mode") === "guest";
-  const inApp = isGuest || user !== null; // || means "or"
-  authScreen.hidden = inApp;
-  appScreen.hidden = !inApp;
+let cloudChecked = false; // have we looked for a saved name online?
+function nameKey() {
+  return "focusflow-name-" + (user ? user.id : "guest");
+}
 
-    if (user) {
-    statusText.textContent = "Signed in as " + user.email;
-    exitBtn.textContent = "Sign out";
-  } else {
-    statusText.textContent = "Guest mode: data stays on this device.";
-    exitBtn.textContent = "Exit guest mode";
-  }
+function render() {
+  const inApp = user !== null || localStorage.getItem("focusflow-mode") === "guest";
+  const name = localStorage.getItem(nameKey());
+  const askName = inApp && !name && (!user || cloudChecked);
+  authScreen.hidden = inApp;
+  document.getElementById("name-screen").hidden = !askName;
+  appScreen.hidden = !inApp || askName;
+
+  document.getElementById("welcome").textContent =
+    "Welcome to your study space" + (name ? ", " + name : "");
+  statusText.textContent = (user ? "Signed in as " : "Guest: ") + (name || "");
+  document.getElementById("email").textContent = user ? user.email : "Saved on this device";
+  exitBtn.textContent = user ? "Sign out" : "Exit guest mode";
   showSubjects();
 }
+
+document.getElementById("name-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = document.getElementById("name-input").value.trim();
+  if (!name) return;
+  localStorage.setItem(nameKey(), name);
+  render();
+  pushData();
+});
 
 googleBtn.addEventListener("click", async () => {
   const { error } = await client.auth.signInWithOAuth({
@@ -57,7 +71,11 @@ client.auth.onAuthStateChange((event, session) => {
   if (user) localStorage.removeItem("focusflow-mode"); // no longer a guest
   render();
     // setTimeout lets Supabase finish signing in before we query it
-  if (user) setTimeout(pullData, 0);
+    if (user) setTimeout(async () => {
+    await pullData();
+    cloudChecked = true;
+    render();
+  }, 0);
 });
 
 render();

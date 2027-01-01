@@ -78,3 +78,11 @@ Update10: (Notification fix)
 - Added a service worker file (sw.js), and notifications are now shown through it, which phone browsers need.
 - Permission is now also requested when Start is pressed with Pomodoro mode on.
 - Limitation: on iPhone, notifications generally need the site to be added to the Home Screen as an app, which is not set up yet.
+
+Update11: (UI redesign)
+-Asks your name now and shows "Welcome to your study space" with it. Saved to cloud too for Google users.
+-Account details moved to top right, privacy policy to bottom left.
+-Two columns on laptop, stacked on phone, and the header text is centred properly.
+-The Pomodoro checkbox looked really bland, so made it into a switch with just CSS.
+
+AI use: I used Claude for guidance, code and debugging.

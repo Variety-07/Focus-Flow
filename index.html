@@ -14,52 +14,66 @@
     <button id="guest-btn" class="outline">Continue as guest</button>
   </main>
 
-  <footer>
-  <a href="privacy.html">Privacy Policy</a>
-  <button id="theme-btn" class="outline"></button>
-  </footer>
-  <script src="theme.js"></script>
-
-  <main id="app-screen" hidden>
-    <h1>Your study space</h1>
-    <p id="status"></p>
-    <form id="subject-form">
-  <input id="subject-input" placeholder="New subject" maxlength="30" required>
-  <button>Add</button>
-  </form>
-  <ul id="subject-list"></ul>
-  <h2>Study</h2>
-  <select id="subject-select"></select>
-  <p id="time">00:00:00</p>
-
-  <p id="break-text"></p>
-
-  <label><input id="pomo-toggle" type="checkbox"> Pomodoro mode</label>
-  <label>Work (minutes) <input id="work-input" type="number" min="1" value="25"></label>
-  <label>Break (minutes) <input id="break-input" type="number" min="1" value="5"></label>
-    
-  <button id="start-btn">Start</button>
-  <button id="pause-btn" class="outline">Pause</button>
-  <button id="finish-btn" class="outline">Complete</button>
-  <p id="today"></p>
-
-  <label>Daily goal (minutes)
-    <input id="goal-input" type="number" min="1" max="1440">
-  </label>
-  <progress id="goal-bar" max="100" value="0"></progress>
-  <p id="goal-text"></p>
-  <h2>Last 7 days (minutes)</h2>
-  <div id="chart"></div>
-
-  <h2>By subject</h2>
-  <ul id="totals"></ul>
-  <h2>History</h2>
-  <ul id="history"></ul>
-    <button id="exit-btn" class="outline">Exit guest mode</button>
+  <main id="name-screen" hidden>
+    <h1>What should we call you?</h1>
+    <form id="name-form">
+      <input id="name-input" placeholder="Your name" maxlength="30" required>
+      <button>Continue</button>
+    </form>
   </main>
+
+  <div id="app-screen" hidden>
+    <header>
+      <h1 id="welcome"></h1>
+      <div id="account">
+        <div id="status"></div>
+        <small id="email"></small>
+        <button id="exit-btn" class="outline"></button>
+      </div>
+    </header>
+    <div class="columns">
+      <section>
+        <h2>Study</h2>
+        <select id="subject-select" aria-label="Subject"></select>
+        <p id="time">00:00:00</p>
+        <p id="break-text"></p>
+        <button id="start-btn">Start</button>
+        <button id="pause-btn" class="outline">Pause</button>
+        <button id="finish-btn" class="outline">Complete</button>
+        <label><input id="pomo-toggle" type="checkbox">Pomodoro mode</label>
+        <label>Work (minutes) <input id="work-input" type="number" min="1" value="25"></label>
+        <label>Break (minutes) <input id="break-input" type="number" min="1" value="5"></label>
+        <h2>Subjects</h2>
+        <form id="subject-form">
+          <input id="subject-input" placeholder="New subject" maxlength="30" required>
+          <button>Add subject</button>
+        </form>
+        <ul id="subject-list"></ul>
+      </section>
+      <section>
+        <h2>Progress</h2>
+        <p id="today"></p>
+        <label>Daily goal (minutes) <input id="goal-input" type="number" min="1" max="1440"></label>
+        <progress id="goal-bar" max="100" value="0"></progress>
+        <p id="goal-text"></p>
+        <h2>Last 7 days (minutes)</h2>
+        <div id="chart"></div>
+        <h2>By subject</h2>
+        <ul id="totals"></ul>
+        <h2>History</h2>
+        <ul id="history"></ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <a href="privacy.html">Privacy Policy</a>
+    <button id="theme-btn" class="outline"></button>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="theme.js"></script>
   <script src="subjects.js"></script>
   <script src="tracker.js"></script>
   <script src="extras.js"></script>
