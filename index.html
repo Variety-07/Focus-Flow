@@ -35,6 +35,15 @@
   <button id="pause-btn" class="outline">Pause</button>
   <button id="finish-btn" class="outline">Complete</button>
   <p id="today"></p>
+
+  <label>Daily goal (minutes)
+    <input id="goal-input" type="number" min="1" max="1440">
+  </label>
+  <progress id="goal-bar" max="100" value="0"></progress>
+  <p id="goal-text"></p>
+  <h2>Last 7 days (minutes)</h2>
+  <div id="chart"></div>
+
   <h2>By subject</h2>
   <ul id="totals"></ul>
   <h2>History</h2>
@@ -47,6 +56,7 @@
   <script src="subjects.js"></script>
   <script src="tracker.js"></script>
   <script src="sync.js"></script>
+  <script src="extras.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

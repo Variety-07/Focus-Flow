@@ -27,3 +27,9 @@ li button { width: auto; margin: 0; padding: 6px 10px; }
 #time { font-size: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
 footer { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 16px; }
 footer button { width: auto; margin: 0; padding: 6px 12px; }
+
+progress { width: 100%; accent-color: var(--fg); }
+#chart { display: flex; align-items: flex-end; gap: 6px; }
+#chart div { flex: 1; text-align: center; font-size: 0.75rem; }
+.bar { background: var(--fg); }
+#history li { justify-content: space-between; }

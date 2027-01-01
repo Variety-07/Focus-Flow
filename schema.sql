@@ -13,3 +13,5 @@ create policy "own row only" on user_data
   with check ((select auth.uid()) = user_id);
 
 grant select, insert, update on user_data to authenticated;
+
+alter table user_data add column daily_goal integer not null default 60;

@@ -53,4 +53,17 @@ Update6: (Deployment)
 - config.js is generated during the build from environment variables, so it is not in the repo.
 - Added privacy.html and published the Google sign-in app.
 - Challenge I faced: Google wanted a home page and privacy policy link before publishing, so I made a privacy page.
-- Known limitation: Google's sign-in screen shows the Supabase domain, because sign-in returns through Supabase. Changing it needs Google brand verification or a custom domain.
+- Known limitation: Google's sign-in screen shows the Supabase domain(a really long random string), because sign-in returns through Supabase. Changing it needs Google brand verification(takes a lot of time) or a custom domain.
+
+Update7: (Themes)
+- Dark theme is now the default, with a button to switch to light.
+- Colours are CSS variables, so the .light class only has to swap two values.
+- The chosen theme is saved in localStorage.
+- Moved the Privacy Policy link to a footer at the bottom of the screen.
+
+Update8: (History, Goals and Charts)
+- Study sessions can now be deleted one at a time.
+- Added a daily study goal with a progress bar.
+- Added a chart of the last 7 days, made with plain CSS and JavaScript (no chart library).
+- The daily goal syncs to the cloud for signed-in users, using a new daily_goal column.
+

@@ -10,7 +10,8 @@ async function pushData() {
   const { error } = await client.from("user_data").upsert({ // insert or update
     user_id: user.id,
     subjects: loadSubjects(),
-    sessions: loadSessions()
+    sessions: loadSessions(),
+    daily_goal: Number(localStorage.getItem(goalKey())) || 60
   });
   if (error) console.log(error.message);
   else localStorage.removeItem(key);
@@ -24,5 +25,6 @@ async function pullData() {
   if (!data) return pushData(); // first time: no row yet
   localStorage.setItem(storageKey(), JSON.stringify(data.subjects));
   localStorage.setItem(sessionsKey(), JSON.stringify(data.sessions));
+  localStorage.setItem(goalKey(), data.daily_goal);
   showSubjects();
 }

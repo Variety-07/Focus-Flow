@@ -90,8 +90,18 @@ function showTracker() {
   });
   todayText.textContent = "Today: " + format(todayMs);
   Object.values(totals).forEach((t) => addRow(totalsList, t.name + ": " + format(t.ms)));
-  [...sessions].reverse().forEach((s) => // newest first
-    addRow(historyList, s.name + " · " + format(s.ms) + " · " + new Date(s.date).toLocaleDateString())
-  );
+[...sessions].reverse().forEach((s) => {
+    addRow(historyList, s.name + " · " + format(s.ms) + " · " + new Date(s.date).toLocaleDateString());
+    historyList.lastChild.append(makeButton("Delete", () => deleteSession(s.date)));
+  });
+  showProgress(sessions);
   updateTimer();
+
+function deleteSession(date) {
+  if (!confirm("Delete this session?")) return;
+  const remaining = loadSessions().filter((s) => s.date !== date); // keep the others
+  localStorage.setItem(sessionsKey(), JSON.stringify(remaining));
+  showTracker();
+  pushData(); // update the cloud too
+}
 }
