@@ -29,11 +29,16 @@ function loadSessions() {
   return JSON.parse(localStorage.getItem(sessionsKey()) || "[]");
 }
 function updateTimer() {
-  timeText.textContent = format(elapsed());
+  timeText.textContent = format(pomoToggle.checked ? Math.max(0, workMs() - elapsed()) : elapsed());
   startBtn.disabled = startedAt !== null;
   pauseBtn.disabled = startedAt === null;
   finishBtn.disabled = activeSubject === null;
   subjectSelect.disabled = activeSubject !== null; // lock during a session
+  pomoToggle.disabled = workInput.disabled = activeSubject !== null;
+  if (pomoToggle.checked && activeSubject && elapsed() >= workMs()) {
+    completeSession(workMs());
+    startBreak();
+  }
 }
 function resetTimer() {
   clearInterval(ticker);
@@ -43,6 +48,7 @@ function resetTimer() {
   updateTimer();
 }
 startBtn.addEventListener("click", () => {
+  stopBreak();
   if (!activeSubject) {
     activeSubject = loadSubjects().find((s) => s.id === Number(subjectSelect.value));
   }
@@ -57,12 +63,14 @@ pauseBtn.addEventListener("click", () => {
   clearInterval(ticker);
   updateTimer();
 });
-finishBtn.addEventListener("click", () => {
-  const session = { subjectId: activeSubject.id, name: activeSubject.name, ms: elapsed(), date: Date.now() };
+function completeSession(ms) {
+  const session = { subjectId: activeSubject.id, name: activeSubject.name, ms: ms, date: Date.now() };
   localStorage.setItem(sessionsKey(), JSON.stringify([...loadSessions(), session]));
   resetTimer();
   showTracker();
-});
+  pushData();
+}
+finishBtn.addEventListener("click", () => completeSession(elapsed()));
 function addRow(list, text) {
   const item = document.createElement("li");
   item.textContent = text;

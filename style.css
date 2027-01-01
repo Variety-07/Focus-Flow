@@ -33,3 +33,6 @@ progress { width: 100%; accent-color: var(--fg); }
 #chart div { flex: 1; text-align: center; font-size: 0.75rem; }
 .bar { background: var(--fg); }
 #history li { justify-content: space-between; }
+
+label { display: block; margin-top: 12px; }
+input[type="checkbox"] { width: auto; margin: 0 8px 0 0; }
