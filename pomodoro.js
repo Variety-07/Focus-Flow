@@ -21,13 +21,25 @@ function workMs() {
     updateTimer();
   })
 );
-function notify(message) {
-  breakText.textContent = message; // always shown on the page
-  if ("Notification" in window && Notification.permission === "granted") {
-    try { new Notification("FocusFlow", { body: message }); }
-    catch (error) { console.log(error.message); } // some phones block this
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+function askPermission() {
+  if (pomoToggle.checked && "Notification" in window && Notification.permission === "default") {
+    Notification.requestPermission(); // shows the Allow / Block popup
   }
 }
+async function notify(message) {
+  breakText.textContent = message;
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  try {
+    const worker = await navigator.serviceWorker.ready;
+    worker.showNotification("FocusFlow", { body: message });
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
 function stopBreak() {
   clearInterval(breakTicker);
   breakText.textContent = "";

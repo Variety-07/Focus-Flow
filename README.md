@@ -72,3 +72,9 @@ Update9: (Pomodoro and Notifications)
 - A finished work interval is saved automatically and a break countdown starts.
 - Browser notifications announce the end of work and break, if permission is allowed.
 - Limitation: some phone browsers only show the on-page message.
+
+Update10: (Notification fix)
+- Challenge I faced: notifications were not working reliably.
+- Added a service worker file (sw.js), and notifications are now shown through it, which phone browsers need.
+- Permission is now also requested when Start is pressed with Pomodoro mode on.
+- Limitation: on iPhone, notifications generally need the site to be added to the Home Screen as an app, which is not set up yet.

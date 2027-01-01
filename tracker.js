@@ -49,6 +49,7 @@ function resetTimer() {
 }
 startBtn.addEventListener("click", () => {
   stopBreak();
+  askPermission();
   if (!activeSubject) {
     activeSubject = loadSubjects().find((s) => s.id === Number(subjectSelect.value));
   }

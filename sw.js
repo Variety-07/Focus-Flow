@@ -1,0 +1,1 @@
+// Service worker: helps the page show notifications on phones too
