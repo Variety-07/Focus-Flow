@@ -66,4 +66,3 @@ Update8: (History, Goals and Charts)
 - Added a daily study goal with a progress bar.
 - Added a chart of the last 7 days, made with plain CSS and JavaScript (no chart library).
 - The daily goal syncs to the cloud for signed-in users, using a new daily_goal column.
-
